@@ -81,5 +81,4 @@ public class HomePage {
         searchField.click();
         searchField.sendKeys(productoName);
     }
-
 }

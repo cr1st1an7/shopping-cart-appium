@@ -62,5 +62,29 @@ public class LoginPage {
     }
 
 
+    public boolean isLoginPageDisplayed(){
+        try{
+            return getLoginButton().isDisplayed();
+        } catch (Exception e){
+            return false;
+        }
+    }
+
+    public boolean isErrorMessageDisplayed(){
+        try{
+            WebElement errorMessage = driver.findElement(
+                    AppiumBy.xpath("//android.widget.TextView[contains(@text,'Error')]")
+            );
+            return errorMessage.isDisplayed();
+        } catch (Exception e){
+            return false;
+        }
+    }
+
+    public boolean isLoginDisplayed() {
+        return !driver.findElements(
+                AppiumBy.className("android.widget.EditText")
+        ).isEmpty();
+    }
 
 }

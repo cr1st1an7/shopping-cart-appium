@@ -1,40 +1,38 @@
 package edu.pe.cibertec.steps;
 
 import edu.pe.cibertec.config.AppiumConfig;
+import edu.pe.cibertec.pages.HomePage;
 import edu.pe.cibertec.pages.LoginPage;
 import io.appium.java_client.android.AndroidDriver;
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
-import io.cucumber.java.en.And;
-import io.cucumber.java.en.Given;
-import io.cucumber.java.en.Then;
-import io.cucumber.java.en.When;
+import io.cucumber.java.en.*;
+import org.junit.jupiter.api.Assertions;
 
 public class LoginSteps {
 
-    private static AndroidDriver driver;
-    private static LoginPage loginPage;
+    private AndroidDriver driver;
+    private LoginPage loginPage;
+    private HomePage homePage;
 
     @Before
     public void setUp(){
-        System.out.println("INICIANDO DRIVER y PAGE OBJECTS");
         driver = AppiumConfig.getDriver();
         loginPage = new LoginPage(driver);
-        System.out.println("DRIVER INICIADO: " + (driver!=null));
-        System.out.println("LOGIN PAGE INICIADO:" + (loginPage!=null));
+        homePage = new HomePage(driver);
     }
 
     @After
     public void tearDown(){
-        System.out.println("CERRANDO DRIVER");
         AppiumConfig.quitDriver();
-        driver = null;
-        loginPage = null;
     }
 
     @Given("que el usuario esta en la pantalla de login")
     public void queElUsuarioEstaEnLaPantallaDeLogin(){
-        System.out.println("USUARIO EN PANTALLA LOGIN");
+        Assertions.assertTrue(
+                loginPage.isLoginPageDisplayed(),
+                "ERROR: No estamos en la pantalla de login"
+        );
     }
 
     @When("ingresa el email {string}")
@@ -43,7 +41,7 @@ public class LoginSteps {
     }
 
     @And("ingresa el password {string}")
-    public void ingresElPassword(String password){
+    public void ingresaElPassword(String password){
         loginPage.enterPassword(password);
     }
 
@@ -54,11 +52,17 @@ public class LoginSteps {
 
     @Then("deberia acceder a la pantalla principal")
     public void deberiaAccederALaPantallaPrincipal(){
-        System.out.println("VALIDANDO ACCESO PANTALLA PRINCIPAL");
+        Assertions.assertTrue(
+                homePage.isHomePageDisplayed(),
+                "ERROR: No se accedió a la pantalla principal"
+        );
     }
 
     @Then("deberia ver un mensaje de error")
     public void deberiaVerUnMensajeDeError(){
-        System.out.println("VALIDANDO MENSAJE DE ERROR");
+        Assertions.assertTrue(
+                loginPage.isErrorMessageDisplayed(),
+                "ERROR: No se mostró el mensaje de error"
+        );
     }
 }
